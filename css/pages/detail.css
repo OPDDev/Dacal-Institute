@@ -1,0 +1,148 @@
+/* Destaque da pagina de detalhes do curso ou pacote */
+.detail-hero {
+  background: var(--c, var(--red));
+  color: #fff;
+  padding: 48px 0 56px;
+}
+
+.detail-hero .back {
+  color: #fff;
+  opacity: .85;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.detail-hero h1 {
+  margin: 14px 0 12px;
+}
+
+.detail-hero .tag {
+  color: #fff;
+  opacity: .9;
+}
+
+.detail-hero .icon {
+  font-size: 56px;
+  line-height: 1;
+  display: block;
+  margin-top: 14px;
+}
+
+/* Conteudo dos detalhes e painel de compra */
+.detail-body {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr 340px;
+  padding-top: 44px;
+  padding-bottom: 80px;
+  align-items: start;
+}
+
+.detail-body h2 {
+  font-size: 28px;
+  margin: 32px 0 14px;
+}
+
+.detail-body h2:first-child {
+  margin-top: 0;
+}
+
+.buy {
+  position: sticky;
+  top: 84px;
+  margin-top: 0;
+  border: 2px solid var(--c, var(--red));
+}
+
+.buy .price {
+  margin: 6px 0 16px;
+}
+
+.buy .small {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* Itens inclusos e pacotes recomendados */
+.mini-bundle {
+  display: block;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.mini-bundle b {
+  color: var(--c);
+}
+
+.mini-bundle span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.included {
+  display: grid;
+  gap: 10px;
+}
+
+.included a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+}
+
+.included a:hover {
+  border-color: var(--c);
+}
+
+/* Lista de verificacao */
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.checks li {
+  padding-left: 34px;
+  position: relative;
+}
+
+.checks li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c, var(--red));
+}
+
+.checks li:after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Usa uma coluna em telas menores */
+@media (max-width: 860px) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+}
+

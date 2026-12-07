@@ -1,0 +1,207 @@
+/* Botoes */
+.btn {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  font: 700 16px var(--font-body);
+  padding: 13px 24px;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  transition: background .15s;
+}
+
+.btn:hover {
+  background: var(--red-dark);
+}
+
+.btn-light {
+  background: var(--surface-raised);
+  color: #fff;
+}
+
+.btn-light:hover {
+  background: var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7);
+  color: #fff;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.btn-outline:hover {
+  background: var(--soft);
+}
+
+.btn-block {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
+
+/* Cartoes, listas de cursos e abas */
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.grid .card {
+  margin-top: 0;
+}
+
+.narrow {
+  max-width: 460px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+
+.course-card:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.course-card p {
+  color: var(--muted);
+  flex: 1;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.price {
+  font: 800 28px var(--font-head);
+}
+
+.more {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.tabs button {
+  cursor: pointer;
+  font: 700 15px var(--font-body);
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.tabs button.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* Formularios, mensagens de status e tabelas */
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 14px 0 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.msg {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.msg.ok {
+  color: var(--ok);
+}
+
+.msg.err {
+  color: var(--err);
+}
+
+.bar {
+  height: 10px;
+  background: var(--soft);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+}
+

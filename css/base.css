@@ -1,0 +1,132 @@
+/* Tema escuro e vermelho do Instituto Dacal */
+:root {
+  color-scheme: dark;
+
+  /* Cores da marca e superficies reutilizaveis */
+  --red: #ef233c;
+  --red-dark: #bd102c;
+  --wine: #1a090d;
+  --ink: #f7f0f2;
+  --muted: #bbaab0;
+  --line: #3a272c;
+  --soft: #21171a;
+  --surface: #181214;
+  --surface-raised: #25191c;
+  --white: #0f0b0c;
+  --ok: #66d49a;
+  --err: #ff756b;
+
+  /* Tipografia e dimensoes compartilhadas */
+  --font-head: 'Sora', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 16px;
+}
+
+/* Padroes globais */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 16px/1.65 var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Recursos auxiliares de layout */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-gap {
+  margin-top: 56px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* Titulos e textos */
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.1;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  max-width: 14ch;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.lead {
+  font-size: 20px;
+  max-width: 56ch;
+  margin-top: 20px;
+  opacity: .92;
+}
+
+.lead-dark {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+/* Respeita a preferencia por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

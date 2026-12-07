@@ -1,0 +1,32 @@
+<section class="page"><div class="wrap">
+  <div id="auth" class="narrow">
+    <h2>Portal do aluno</h2>
+    <div class="tabs"><button class="active" id="tab-signin">Entrar</button><button id="tab-signup">Criar conta</button></div>
+    <div class="card">
+      <div id="name-row" class="hidden"><label for="auth-name">Nome completo</label><input id="auth-name" autocomplete="name"></div>
+      <label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email">
+      <label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password">
+      <div class="row"><button class="btn" id="auth-submit">Entrar</button></div>
+      <div id="auth-msg" class="msg" role="status"></div>
+    </div>
+  </div>
+  <div id="dashboard" class="hidden">
+    <div class="bar-row"><h2 id="greeting">Olá</h2><button class="btn btn-outline" id="signout">Sair</button></div>
+    <div class="two-col">
+      <div class="card"><h3>Meu progresso</h3><div id="progress"></div></div>
+      <div class="card"><h3>Minhas notas</h3><table><thead><tr><th>Curso</th><th>Avaliação</th><th>Nota</th></tr></thead><tbody id="grades"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Enviar para correção</h3>
+      <div class="tabs"><button class="active" id="type-video">Link de vídeo</button><button id="type-exam">Prova</button></div>
+      <label for="sub-course">Curso</label><select id="sub-course"></select>
+      <label for="sub-title">Título (ex.: Exercício 3, Prova do módulo 1)</label><input id="sub-title">
+      <div id="sub-video"><label for="sub-link">Link do vídeo (YouTube, Drive...)</label><input id="sub-link" type="url" placeholder="https://"></div>
+      <div id="sub-exam" class="hidden"><label for="sub-answers">Suas respostas</label><textarea id="sub-answers"></textarea></div>
+      <div class="row"><button class="btn" id="sub-submit">Enviar</button></div>
+      <div id="sub-msg" class="msg" role="status"></div>
+      <h3 class="section-gap">Meus envios</h3>
+      <table><thead><tr><th>Data</th><th>Título</th><th>Status</th></tr></thead><tbody id="submissions"></tbody></table>
+    </div>
+  </div>
+</div></section>

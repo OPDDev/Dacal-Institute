@@ -1,0 +1,58 @@
+GUIA RAPIDO DE EDICOES - INSTITUTO DACAL
+
+Estrutura do site
+- index.html: documento principal; carrega os estilos e o aplicativo.
+- partials/header.html e partials/footer.html: cabecalho e rodape compartilhados.
+- css/base.css: cores, fontes, textos e estilos globais.
+- css/layout.css: cabecalho, navegacao, rodape e estruturas de pagina.
+- css/components.css: botoes, cartoes, formularios, tabelas e componentes comuns.
+- css/wheel.css: roda musical da pagina inicial.
+- css/pages/: estilos especificos das paginas inicial, cursos e detalhes.
+- js/pages/ e js/data/: logica das paginas e conteudos/dados exibidos.
+- js/config.js: configuracao do Supabase e numero/link do WhatsApp.
+- supabase/schema.sql: tabelas, politicas de acesso e funcao de certificados.
+- img/logomark.png: marca exibida no cabecalho.
+- img/favicon.png: icone da aba do navegador.
+
+Como editar
+1. Abra o arquivo correspondente ao elemento que deseja alterar.
+2. Para cores globais, altere as variaveis em css/base.css dentro de :root.
+3. Para um componente reutilizado, edite css/components.css ou css/layout.css.
+4. Para algo exclusivo de uma pagina, use o arquivo correspondente em css/pages/.
+5. Para textos, cursos e outros conteudos, procure os arquivos em js/pages/ e js/data/.
+6. Para trocar a marca ou o icone, substitua img/logomark.png ou img/favicon.png,
+   mantendo o mesmo nome de arquivo; o cabecalho esta em partials/header.html.
+7. Salve e atualize o site no navegador para conferir a mudanca.
+
+Tutorial: conectar o site ao Supabase
+1. Acesse https://supabase.com, entre na sua conta e crie um projeto.
+2. No painel do projeto, abra Project Settings > API. Copie a Project URL e a
+   chave publica anon (legacy) ou publishable.
+3. Abra js/config.js e substitua os valores de exemplo:
+     SUPABASE_URL = "URL_DO_SEU_PROJETO"
+     SUPABASE_ANON_KEY = "SUA_CHAVE_PUBLICA"
+   Mantenha as aspas. Use somente a chave publica; nunca coloque a service_role
+   ou outra chave secreta em arquivos enviados ao navegador.
+4. No painel, abra SQL Editor > New query. Copie o conteudo de
+   supabase/schema.sql, execute uma vez no projeto novo e confira se terminou
+   sem erros. O script cria enrollments, grades, submissions, certificates,
+   politicas de seguranca (RLS) e a funcao validate_certificate usada pelo site.
+   Nao execute novamente se essas tabelas/politicas ja existirem.
+5. Em Authentication > URL Configuration, configure Site URL para o endereco
+   publicado do site e adicione os enderecos locais/de producao em Redirect URLs.
+   Para desenvolvimento, use http://localhost:8080/**. Confira tambem se o
+   provedor de e-mail esta habilitado em Authentication > Sign In / Providers.
+6. Rode o site por um servidor local, nao abrindo index.html diretamente. O
+   README.md indica Run_Localhost.cmd e http://localhost:8080.
+7. Teste o cadastro e o login no Portal. Para dados iniciais de matriculas,
+   notas e certificados, use o Table Editor do Supabase; o schema permite que
+   o aluno leia apenas seus proprios dados e envie atividades. Teste tambem a
+   validacao de certificados com um registro inserido na tabela certificates.
+
+Seguranca e boas praticas
+- A chave anon/publishable e publica por definicao; a seguranca depende das
+  politicas RLS. Mantenha RLS habilitado e revise politicas antes de publicar.
+- Nunca use a chave service_role no js/config.js, HTML ou qualquer arquivo do site.
+- Mantenha duas espacos de indentacao e agrupe regras relacionadas.
+- Prefira as variaveis CSS ja definidas (por exemplo, var(--red)).
+- Antes de publicar, confira as paginas em telas grandes e pequenas.
