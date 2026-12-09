@@ -11,6 +11,7 @@ export function initBundleDetail(id) {
   $("#bd-icon").textContent = bundle.icon;
   $("#bd-name").textContent = bundle.name;
   $("#bd-tagline").textContent = bundle.tagline;
+  $("#bd-schedule").textContent = bundle.schedule;
   $("#bd-old").textContent = brl(t.full);
   $("#bd-price").textContent = brl(t.price);
   $("#bd-percent").textContent = `Desconto de ${t.percent}%`;
@@ -22,6 +23,6 @@ export function initBundleDetail(id) {
   $("#bd-reasons").innerHTML = [
     `Você economiza ${brl(t.saving)} em relação aos cursos separados`,
     "Os cursos se complementam e aceleram o seu aprendizado",
-    "Mesmo acompanhamento do professor Oscar Dacal e do portal do aluno",
+    "Acompanhamento do professor e acesso ao portal do aluno",
   ].map((r) => `<li>${esc(r)}</li>`).join("");
 }

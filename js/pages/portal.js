@@ -74,7 +74,7 @@ async function loadDashboard() {
 }
 
 function updateNav() {
-  $("#nav .portal").textContent = currentUser ? "Meu portal" : "Portal";
+  $("#nav .portal").textContent = currentUser ? "Meu portal" : "Portal do Aluno";
 }
 
 // Updates the portal page, if it is on screen.

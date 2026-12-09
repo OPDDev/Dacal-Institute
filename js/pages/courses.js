@@ -12,7 +12,7 @@ function render() {
     `<button class="${c === activeCategory ? "active" : ""}" data-category="${esc(c)}">${esc(c)}</button>`).join("");
   $("#courses-grid").innerHTML = COURSES.filter((c) => activeCategory === "Todos" || c.category === activeCategory).map((c) =>
     `<a class="card course-card" href="#course/${c.id}"><span class="card-icon">${icon(c.id)}</span><span class="tag">${esc(c.category)}</span><h3>${esc(c.name)}</h3>
-     <p>${esc(c.tagline)}</p><div class="price">${brl(c.price)}</div><span class="more">Saiba mais</span></a>`).join("");
+     <p>${esc(c.tagline)}</p><p class="caption">${esc(c.schedule)}</p><div class="price">${brl(c.price)}</div><span class="more">Saiba mais</span></a>`).join("");
   $$("#filters button").forEach((b) => (b.onclick = () => { activeCategory = b.dataset.category; render(); }));
   $("#bundles-grid").innerHTML = BUNDLES.map(bundleCard).join("");
 }
