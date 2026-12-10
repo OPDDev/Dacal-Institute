@@ -50,7 +50,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
@@ -192,10 +192,18 @@ nav a.portal:hover {
 
 @media (max-width: 600px) {
   .site-header .wrap {
+    position: relative;
     justify-content: space-between;
     gap: 4px;
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+
+  .site-header .logo {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .logo-mark {

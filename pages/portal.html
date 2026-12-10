@@ -1,13 +1,23 @@
-<section class="page"><div class="wrap">
-  <div id="auth" class="narrow">
-    <h2>Portal do aluno</h2>
-    <div class="tabs"><button class="active" id="tab-signin">Entrar</button><button id="tab-signup">Criar conta</button></div>
-    <div class="card">
-      <div id="name-row" class="hidden"><label for="auth-name">Nome completo</label><input id="auth-name" autocomplete="name"></div>
-      <label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email">
-      <label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password">
-      <div class="row"><button class="btn" id="auth-submit">Entrar</button></div>
-      <div id="auth-msg" class="msg" role="status"></div>
+<section class="page portal-page"><div class="wrap">
+  <div id="portal-login-layout" class="portal-login-layout">
+    <div id="portal-gallery" class="portal-gallery" role="region" aria-label="Fotos dos cursos e atividades">
+      <div class="portal-slides">
+        <img class="portal-slide" src="img/portal/music.jpg" alt="Instrumentos em um espaço de prática musical" aria-hidden="false">
+        <img class="portal-slide" src="img/portal/technology.jpg" alt="Computador aberto em um ambiente de estudos de tecnologia" aria-hidden="true">
+        <img class="portal-slide" src="img/portal/classroom.jpg" alt="Alunos acompanhando uma aula em sala" aria-hidden="true">
+      </div>
+    </div>
+    <div id="auth" class="portal-auth narrow">
+      <img class="portal-logo" src="img/logomark.png" alt="IOD - Música e Tecnologia">
+      <h2>Portal do aluno</h2>
+      <div class="tabs"><button class="active" id="tab-signin">Entrar</button><button id="tab-signup">Criar conta</button></div>
+      <div class="card">
+        <div id="name-row" class="hidden"><label for="auth-name">Nome completo</label><input id="auth-name" autocomplete="name"></div>
+        <label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email">
+        <label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password">
+        <div class="row"><button class="btn" id="auth-submit">Entrar</button></div>
+        <div id="auth-msg" class="msg" role="status"></div>
+      </div>
     </div>
   </div>
   <div id="dashboard" class="hidden">

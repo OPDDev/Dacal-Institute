@@ -77,7 +77,8 @@
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  white-space: nowrap;
+  max-width: 200px;
+  text-align: center;
   font: 700 13px var(--font-body);
   pointer-events: none;
 }
