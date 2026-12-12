@@ -207,3 +207,39 @@ td {
   border-bottom: 1px solid var(--line);
 }
 
+/* Utilitarios que substituem estilos inline */
+.card-text {
+  margin-top: 8px;
+}
+
+.row.compact {
+  margin-top: 12px;
+}
+
+.row.inline {
+  margin-top: 0;
+  align-items: center;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.check input {
+  width: auto;
+}

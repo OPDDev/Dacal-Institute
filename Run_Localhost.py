@@ -1,4 +1,4 @@
-"""Legacy local server (Python). Prefer `npm run dev` (Node, port 8080)."""
+"""Servidor local simples do site, iniciado por Run_Localhost.cmd."""
 import http.server, os, socketserver
 
 IP = "localhost"

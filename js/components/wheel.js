@@ -5,6 +5,7 @@ import { escapeHtml as esc } from "../core/utils.js";
 // Order of the keys around the circle of fifths, clockwise from the top.
 const NOTES = ["C", "G", "D", "A", "E", "B", "F♯", "D♭", "A♭", "E♭", "B♭", "F"];
 const RADIUS = 34; // distance of the courses from the center, in % of the wheel
+const NOTE_RADIUS = 51.5;
 
 const pointAt = (radius, degrees) => {
   const rad = (degrees * Math.PI) / 180;
@@ -12,9 +13,10 @@ const pointAt = (radius, degrees) => {
 };
 
 export function mountWheel(root) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const notes = NOTES.map((note, i) => {
-    const p = pointAt(45.5, -90 + i * 30);
-    return `<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central">${note}</text>`;
+    const p = pointAt(NOTE_RADIUS, -90 + i * 30);
+    return `<text class="wheel-note" x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central">${note}</text>`;
   }).join("");
 
   const nodes = COURSES.map((c, i) => {
@@ -23,12 +25,15 @@ export function mountWheel(root) {
       ${icon(c.id)}<span class="wheel-label">${esc(c.name)}</span></button>`;
   }).join("");
 
-  root.innerHTML = `<svg class="wheel-bg" viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="49"/><circle class="dash" cx="50" cy="50" r="${RADIUS}"/>${notes}</svg>
+  root.innerHTML = `<svg class="wheel-bg" viewBox="-6 -6 112 112" aria-hidden="true">
+    <circle cx="50" cy="50" r="49"/><circle class="note-margin" cx="50" cy="50" r="54.5"/>
+    <circle class="dash" cx="50" cy="50" r="${RADIUS}"/>
+    ${notes}</svg>
     ${nodes}<div class="wheel-center" aria-live="polite"></div>`;
 
   const center = root.querySelector(".wheel-center");
   const buttons = [...root.querySelectorAll(".wheel-node")];
+  const noteElements = [...root.querySelectorAll(".wheel-note")];
 
   function select(id) {
     const c = courseById(id);
@@ -41,7 +46,29 @@ export function mountWheel(root) {
     const choose = () => select(b.dataset.id);
     b.addEventListener("mouseenter", choose);
     b.addEventListener("focus", choose);
-    b.addEventListener("click", choose);
+    b.addEventListener("click", () => {
+      window.location.hash = `#course/${b.dataset.id}`;
+    });
   });
+
+  if (!reduceMotion) {
+    const startTime = performance.now();
+    let lastFrame = 0;
+    function animateNotes(timestamp) {
+      if (!root.isConnected) return;
+      if (timestamp - lastFrame >= 1000 / 30) {
+        const rotation = ((timestamp - startTime) / 60000) * 360;
+        noteElements.forEach((note, i) => {
+          const p = pointAt(NOTE_RADIUS, -90 + i * 30 + rotation);
+          note.setAttribute("x", p.x.toFixed(3));
+          note.setAttribute("y", p.y.toFixed(3));
+        });
+        lastFrame = timestamp;
+      }
+      requestAnimationFrame(animateNotes);
+    }
+    requestAnimationFrame(animateNotes);
+  }
+
   select(COURSES[0].id);
 }

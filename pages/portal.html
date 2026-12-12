@@ -20,23 +20,15 @@
       </div>
     </div>
   </div>
-  <div id="dashboard" class="hidden">
-    <div class="bar-row"><h2 id="greeting">Olá</h2><button class="btn btn-outline" id="signout">Sair</button></div>
-    <div class="two-col">
-      <div class="card"><h3>Meu progresso</h3><div id="progress"></div></div>
-      <div class="card"><h3>Minhas notas</h3><table><thead><tr><th>Curso</th><th>Avaliação</th><th>Nota</th></tr></thead><tbody id="grades"></tbody></table></div>
+  <div id="dashboard" class="portal-dashboard hidden">
+    <div class="bar-row">
+      <h2 id="greeting">Olá</h2>
+      <div class="row inline">
+        <a class="btn btn-outline hidden" id="admin-link" href="#admin">Painel do professor</a>
+        <button class="btn btn-outline" id="signout" type="button">Sair</button>
+      </div>
     </div>
-    <div class="card">
-      <h3>Enviar para correção</h3>
-      <div class="tabs"><button class="active" id="type-video">Link de vídeo</button><button id="type-exam">Prova</button></div>
-      <label for="sub-course">Curso</label><select id="sub-course"></select>
-      <label for="sub-title">Título (ex.: Exercício 3, Prova do módulo 1)</label><input id="sub-title">
-      <div id="sub-video"><label for="sub-link">Link do vídeo (YouTube, Drive...)</label><input id="sub-link" type="url" placeholder="https://"></div>
-      <div id="sub-exam" class="hidden"><label for="sub-answers">Suas respostas</label><textarea id="sub-answers"></textarea></div>
-      <div class="row"><button class="btn" id="sub-submit">Enviar</button></div>
-      <div id="sub-msg" class="msg" role="status"></div>
-      <h3 class="section-gap">Meus envios</h3>
-      <table><thead><tr><th>Data</th><th>Título</th><th>Status</th></tr></thead><tbody id="submissions"></tbody></table>
-    </div>
+    <h3 class="section-gap">Meus cursos</h3>
+    <div class="grid" id="my-courses"></div>
   </div>
 </div></section>

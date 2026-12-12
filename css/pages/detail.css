@@ -58,12 +58,6 @@
   margin: 6px 0 16px;
 }
 
-.buy .small {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
 /* Itens inclusos e pacotes recomendados */
 .mini-bundle {
   display: block;
@@ -146,3 +140,7 @@
   }
 }
 
+
+.buy-subtitle {
+  margin-top: 22px;
+}

@@ -18,7 +18,7 @@
   inset: -18% 0;
   background:
     linear-gradient(rgba(26, 9, 13, .62), rgba(26, 9, 13, .62)),
-    url("../../img/home_background.png") center / cover no-repeat;
+    url("../../img/home_background.webp") center / cover no-repeat;
   transform: translate3d(0, var(--hero-parallax-y, 0), 0);
   pointer-events: none;
 }
@@ -191,6 +191,10 @@
 }
 
 .cta h2 {
+  margin-inline: auto;
+}
+
+.cta .lead {
   margin-inline: auto;
 }
 

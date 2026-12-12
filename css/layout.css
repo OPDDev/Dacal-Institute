@@ -149,13 +149,6 @@ nav a.portal:hover {
   align-items: start;
 }
 
-.two-col {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: 1fr 1fr;
-  margin: 20px 0;
-}
-
 .pillars {
   display: grid;
   gap: 18px;
@@ -184,8 +177,7 @@ nav a.portal:hover {
 
 /* Empilha as colunas em telas estreitas */
 @media (max-width: 760px) {
-  .split,
-  .two-col {
+  .split {
     grid-template-columns: 1fr;
   }
 }

@@ -12,16 +12,18 @@
 /* Desenho da roda e botoes de notas interativos */
 .wheel {
   position: relative;
-  width: min(100%, 640px);
+  width: min(100%, 720px, 75vw);
   aspect-ratio: 1;
   margin: 0 auto;
 }
 
 .wheel-bg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 50%;
+  left: 50%;
+  width: 112%;
+  height: 112%;
+  transform: translate(-50%, -50%);
 }
 
 .wheel-bg circle {
@@ -32,6 +34,11 @@
 
 .wheel-bg .dash {
   stroke-dasharray: 1 1.2;
+}
+
+.wheel-bg .note-margin {
+  stroke: rgba(255, 255, 255, .36);
+  stroke-width: .35;
 }
 
 .wheel-bg text {

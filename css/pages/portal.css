@@ -98,6 +98,13 @@
   }
 }
 
+/* Painel do aluno logado */
+.portal-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portal-slides {
     transition-duration: .01ms;
