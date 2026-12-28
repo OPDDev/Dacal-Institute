@@ -8,6 +8,13 @@ create table if not exists courses (
   name text not null
 );
 
+alter table courses add column if not exists category text not null default 'Geral';
+alter table courses add column if not exists price numeric(10,2) not null default 0;
+alter table courses add column if not exists tagline text not null default '';
+alter table courses add column if not exists schedule text not null default '';
+alter table courses add column if not exists teacher text not null default '';
+alter table courses add column if not exists is_active boolean not null default true;
+
 -- Keep in sync with js/data/courses.js
 insert into courses (id, name) values
 ('guitar', 'Guitarra'),
@@ -18,7 +25,64 @@ insert into courses (id, name) values
   ('gamedev', 'Desenvolvimento de Games 3D'),
   ('blender', 'Blender'),
   ('sketchup', 'SketchUp')
-on conflict (id) do update set name = excluded.name;
+  on conflict (id) do update set name = excluded.name;
+
+  update courses set
+    category = 'Música',
+    price = 80,
+    tagline = 'Aprenda guitarra com aulas personalizadas para a sua evolução.',
+    schedule = '1h',
+    teacher = 'Oscar Dacal'
+  where id = 'guitar';
+  update courses set
+    category = 'Música',
+    price = 80,
+    tagline = 'Desenvolva sua prática no violão com acompanhamento personalizado.',
+    schedule = '1h',
+    teacher = 'Oscar Dacal'
+  where id = 'acoustic-guitar';
+  update courses set
+    category = 'Música',
+    price = 80,
+    tagline = 'Aprenda teoria musical com o método Toque sem Cifras.',
+    schedule = '30 min presencial ou remoto + 30 min de conteúdo semanal dinâmico online',
+    teacher = 'Oscar Dacal'
+  where id = 'music-theory';
+  update courses set
+    category = 'Tecnologia',
+    price = 160,
+    tagline = 'Aprenda montagem e manutenção de computadores com atividades práticas.',
+    schedule = '1h30 presencial + 30 min de conteúdo remoto semanal dinâmico online',
+    teacher = 'Oscar Dacal'
+  where id = 'pc-repair';
+  update courses set
+    category = 'Tecnologia',
+    price = 160,
+    tagline = 'Explore robótica por meio de atividades práticas e conteúdo online.',
+    schedule = '1h30 presencial + 30 min de conteúdo remoto semanal dinâmico online',
+    teacher = 'Oscar Dacal'
+  where id = 'robotics';
+  update courses set
+    category = 'Tecnologia',
+    price = 150,
+    tagline = 'Conheça o desenvolvimento de games 3D com aulas práticas.',
+    schedule = '1h30 presencial ou remoto + 30 min de conteúdo semanal dinâmico online',
+    teacher = 'Oscar Dacal'
+  where id = 'gamedev';
+  update courses set
+    category = 'Design 3D',
+    price = 100,
+    tagline = 'Explore a criação 3D com Blender em aulas práticas.',
+    schedule = '1h30 presencial + 30 min de conteúdo remoto semanal dinâmico online',
+    teacher = 'Oscar Dacal'
+  where id = 'blender';
+  update courses set
+    category = 'Design 3D',
+    price = 150,
+    tagline = 'Aprenda modelagem 3D com SketchUp.',
+    schedule = '1h presencial + 30 min de conteúdo remoto semanal dinâmico online',
+    teacher = 'Yane Alves'
+  where id = 'sketchup';
 
 create table if not exists profiles (
   id uuid primary key references auth.users on delete cascade,
@@ -105,6 +169,53 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from profiles where id = auth.uid() and role = 'admin');
 $$;
 
+create or replace function admin_update_profile(
+  p_user_id uuid,
+  p_full_name text,
+  p_email text,
+  p_role text
+) returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not is_admin() then
+    raise exception 'Acesso restrito ao professor';
+  end if;
+  if p_role not in ('student', 'admin') then
+    raise exception 'Função inválida';
+  end if;
+  if p_user_id = auth.uid() and p_role <> 'admin' then
+    raise exception 'Você não pode remover seu próprio acesso de administrador';
+  end if;
+
+  update public.profiles
+  set full_name = nullif(trim(p_full_name), ''),
+      email = lower(trim(p_email)),
+      role = p_role
+  where id = p_user_id;
+
+  update auth.users
+  set email = lower(trim(p_email)),
+      raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb)
+        || jsonb_build_object('full_name', nullif(trim(p_full_name), ''))
+  where id = p_user_id;
+end;
+$$;
+grant execute on function admin_update_profile(uuid, text, text, text) to authenticated;
+
+create or replace function admin_delete_user(p_user_id uuid) returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not is_admin() then
+    raise exception 'Acesso restrito ao professor';
+  end if;
+  if p_user_id = auth.uid() then
+    raise exception 'Você não pode excluir sua própria conta';
+  end if;
+  delete from auth.users where id = p_user_id;
+end;
+$$;
+grant execute on function admin_delete_user(uuid) to authenticated;
+
 create or replace function validate_certificate(cert_code text)
 returns table (student_name text, course text, issued_at date)
 language sql security definer set search_path = public as $$
@@ -112,6 +223,18 @@ language sql security definer set search_path = public as $$
   where upper(c.code) = upper(cert_code);
 $$;
 grant execute on function validate_certificate(text) to anon, authenticated;
+
+-- API grants: RLS below still decides which rows each role can read or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.courses to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, email, role) on public.profiles to authenticated;
+grant all on public.enrollments to authenticated;
+grant all on public.steps to authenticated;
+grant all on public.step_content to authenticated;
+grant all on public.student_steps to authenticated;
+grant all on public.step_answers to authenticated;
+grant all on public.certificates to authenticated;
 
 -- ============ Security (RLS) ============
 alter table courses enable row level security;
@@ -126,6 +249,8 @@ alter table certificates enable row level security;
 -- Anyone can list courses. Everything else is restricted to the owner or the teacher (admin).
 drop policy if exists "read courses" on courses;
 create policy "read courses" on courses for select using (true);
+drop policy if exists "admin manages courses" on courses;
+create policy "admin manages courses" on courses for all using (is_admin()) with check (is_admin());
 
 drop policy if exists "read own profile" on profiles;
 create policy "read own profile" on profiles for select using (id = auth.uid() or is_admin());
